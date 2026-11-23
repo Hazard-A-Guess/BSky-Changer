@@ -47,4 +47,4 @@ There isn't anything, but it felt weird to end on the list of files. Can you tel
 
 ...
 
-I probably spent three weeks trying to get this to run locally and it didn't work. I am so tired.
+I probably spent three weeks trying to get this to run locally on my laptop and it didn't work. I am so tired.
