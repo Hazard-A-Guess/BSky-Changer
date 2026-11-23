@@ -12,7 +12,7 @@ It also has basically no error handling, since it wasn't originally written with
 ===Running the program===
 
 - It runs at 2:30 AM Eastern Time every day, but waits for a random duration of up to 45 minutes before actually doing anything. Shapeshifting is nothing if not unpredictable~
-- This isn't configurable within the program itself, since GitHub provides its own scheduling abilities
+- This isn't configurable via settings, the numbers are written directly into the code.
 - You can also force a manual run, use the -manual argument to bypass the normal once-per-day limit. This skips the randomized delay
 
 Once it runs, it will simply take a randomly selected index (as defined in forms.txt), and grab the associated bio text, plugs it into the placeholder in bio.txt, and puts that text into your Bluesky bio. If profile-pic changing is enabled, it will also grab the appropriate image.
@@ -48,3 +48,4 @@ There isn't anything, but it felt weird to end on the list of files. Can you tel
 ...
 
 I probably spent three weeks trying to get this to run locally on my laptop and it didn't work. I am so tired.
+
