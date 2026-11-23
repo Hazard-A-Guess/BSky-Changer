@@ -8,3 +8,8 @@ Image Chosen: Images/Standard/004_yellow.png
 
 [2026-11-23, 10:25]
 Attempted to auto-run outside the permitted time or when bio had already been changed today. No changes made.
+
+[2026-11-23, 10:27]
+Execution Type: Manual
+Form Chosen: 001 - Red
+Image Chosen: Images/Standard/001_red.png
