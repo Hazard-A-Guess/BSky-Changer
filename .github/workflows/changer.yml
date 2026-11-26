@@ -1,12 +1,12 @@
-# Thanks to Cam for this section, I don't know how .yml files work.
 
 name: BSKy Changer
 
 on:
   schedule:
-    # GitHub uses America/New_York, including automatic daylight-saving changes.
-    # The workflow starts at 2:30 AM, then waits for a random target through 3:15 AM.
-    - cron: "30 2 * * *"
+    # Irregular checks between 1:15 and 2:32 AM Eastern
+    - cron: "15,22,29,35,43,49,57 1 * * *"
+      timezone: "America/New_York"
+    - cron: "04,10,18,25,32 2 * * *"
       timezone: "America/New_York"
 
   workflow_dispatch:
@@ -24,48 +24,39 @@ permissions:
   contents: write
 
 jobs:
-  # The wait is deliberately a separate job. A manual run can therefore execute
-  # while the scheduled job is waiting, rather than being held behind it.
-  wait-for-target:
-    if: github.event_name == 'schedule'
-    runs-on: ubuntu-latest
-    timeout-minutes: 55
-    steps:
-      - name: Check out project
-        uses: actions/checkout@v7
-
-      - name: Wait for randomized target time
-        run: python .github/scripts/random_wait.py
-
   run-changer:
-    needs: wait-for-target
-    # For manual runs, wait-for-target is skipped; for scheduled runs it must succeed.
-    if: always() && (github.event_name == 'workflow_dispatch' || needs.wait-for-target.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
-    # Serialize only the short execution/state-update job. This protects history
-    # and log updates without making manual runs wait through the scheduled delay.
+    # Prevents simultaneous runs from modifying history and log files in the event two actions get delayed and try to execute at the same time
     concurrency:
       group: bsky-changer-execution
       cancel-in-progress: false
 
     steps:
-      - name: Check out latest project files
+      - name: Check out project
         uses: actions/checkout@v7
         with:
           ref: ${{ github.ref_name }}
 
+      - name: Check whether target time has passed
+        id: target
+        if: github.event_name == 'schedule'
+        run: python .github/scripts/checkTarget.py
+
       - name: Set up Python
+        if: github.event_name == 'workflow_dispatch' || steps.target.outputs.run == 'true'
         uses: actions/setup-python@v7
         with:
           python-version: "3.13"
 
       - name: Install dependencies
+        if: github.event_name == 'workflow_dispatch' || steps.target.outputs.run == 'true'
         run: python -m pip install -r requirements.txt
 
       - name: Run BSKy Changer
         id: changer
+        if: github.event_name == 'workflow_dispatch' || steps.target.outputs.run == 'true'
         env:
           RUN_TYPE: ${{ github.event_name == 'workflow_dispatch' && inputs.run_type || 'automatic' }}
         run: |
