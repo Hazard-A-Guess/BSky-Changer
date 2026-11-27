@@ -40,9 +40,9 @@ with open("history.json", "r", encoding="utf-8") as file:
   history = json.load(file)
 
 # Checks if date is different from last auto-run, and time is appropriate. Quits if run is invalid.
-# Begins at 2:30, which is the start of the randomized execution window
+# 1:30 is when GitHub tells the program to run, but due to queuing it can be later
 if runType == "Automatic":
-  if currentTime.time() < time(2, 30) or history["lastUpdateTime"] == today:
+  if currentTime.time() < time(1, 30) or history["lastUpdateTime"] == today:
     with open("log.txt", "a", encoding="utf-8") as file:
       file.write(f"\n\n[{timestamp}]\n")
 
