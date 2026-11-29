@@ -85,11 +85,8 @@ newBio = bio.replace("{DAILY}", form)
 This section is all commented out so it doesn't run until it's ready :3
 
 # Connects to Bluesky's API and logs in
-handle = "MY HANDLE"
-password = "BSKY APP PASSWORD"
-
 client = Client()
-client.login(handle, password)
+client.login(os.getenv("BSKY_USERNAME"), os.getenv("BSKY_APP_PASSWORD"))
 
 profileRecord = client.app.bsky.actor.profile.get(
   client.me.did,
