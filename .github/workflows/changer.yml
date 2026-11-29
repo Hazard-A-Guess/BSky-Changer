@@ -48,6 +48,8 @@ jobs:
         id: changer
         env:
           RUN_TYPE: ${{ github.event_name == 'workflow_dispatch' && inputs.run_type || 'automatic' }}
+          BSKY_USERNAME: ${{ secrets.BSKY_USERNAME }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
         run: |
           if [ "$RUN_TYPE" = "manual" ]; then
             python main.py manual
