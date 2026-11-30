@@ -1,4 +1,4 @@
-Automatic Bluesky Bio/Profile Pic Changer
+AUTOMATIC BLUESKY BIO/PROFILE PIC CHANGER
 Aka: Hazard spent too much time making himself into a gimmick account
 
 I wanted to make my shapeshifting a little meta, so I did :P
@@ -8,17 +8,16 @@ This program requires Python 3.13 and some dependencies. Install with [python -m
 It also has basically no error handling, since it wasn't originally written with the idea that anyone else would be using it and I'm overconfident in my own ability. If you want
 to use this for something, either write your own error handling or be very careful.
 
-Thanks to Cam for the help with actually getting this on GitHub, as well as some of the timezone stuff.
+Thanks to Cam for the help with the .yml file and some of the timezone stuff.
 
 
 
 ===Running the program===
 
-- It runs at 2:30 AM Eastern Time every day, but waits for a random duration of up to 45 minutes before actually doing anything. Shapeshifting is nothing if not unpredictable~
-- This isn't configurable via settings, the numbers are written directly into the code.
-- You can also force a manual run, use the -manual argument to bypass the normal once-per-day limit. This skips the randomized delay
+- It runs automatically at 1:30 AM Eastern time every day, though GitHub can delay this by a random amount of time. Shapeshifitng is nothing if not unpredictable, I suppose~
+- You can also force a manual run, either with the "manual" run type to bypass the normal once-per-day limit or "automatic" to simulate an auto-run.
 
-Once it runs, it will simply take a randomly selected index (as defined in forms.txt), and grab the associated bio text, plugs it into the placeholder in bio.txt, and
+Once it runs, it will simply take a randomly selected index (as defined in forms.txt), take the associated bio text, plug it into the placeholder in bio.txt, and
 puts that text into your Bluesky bio. If profile-pic changing is enabled, it will also grab the appropriate image.
 
 Available settings: 
@@ -35,8 +34,8 @@ Available settings:
 
 + settings.json - I don't have to explain this one either. You know what settings are.
 
-+ bio.txt - Defines most of the bio, minus the part that's going to get swapped out after each roll. {DAILY} indicates where the text that changes
-            go. (The curly braces are part of the placeholder! Include them!)
++ bio.txt - Defines most of the bio, minus the part that's going to get swapped out after each roll. {PLACEHOLDER} indicates where the text that changes
+            goes. (The curly braces are part of the placeholder! Include them!)
 
 + forms.txt - Lists all the possible forms and their associated indexes, which means it also determines which indexes are possible (ex. 001 - Dog). Make sure the index itself is first.
 
@@ -47,5 +46,5 @@ Available settings:
 + log.txt - Produces outputs after each roll saying when the roll was performed, what the result was, and other relevant info
 
 + history.json - Stores when the last automatic roll was done and what the last roll (automatic or manual) resulted in, in a way that can be read by the program. Used to
-                 prevent re-runs on the same day without explicit permission and also prevent the same thing from being rolled twice in a row.
+                 prevent re-runs on the same day without explicit permission and also prevent the same form from being rolled twice in a row.
 
