@@ -39,8 +39,7 @@ forms = {}
 with open("history.json", "r", encoding="utf-8") as file:
   history = json.load(file)
 
-# Checks if date is different from last auto-run, and time is appropriate. Quits if run is invalid.
-# 1:30 is when GitHub tells the program to run, but due to queuing it can be later
+# Checks if date is different from last auto-run, and time is appropriate. Quits if run is invalid
 if runType == "Automatic":
   if currentTime.time() < time(1, 30) or history["lastUpdateTime"] == today:
     with open("log.txt", "a", encoding="utf-8") as file:
@@ -50,18 +49,19 @@ if runType == "Automatic":
     sys.exit()
 
 
-# Grabs all forms and puts them in a dictionary with their indexes
+# Grabs all forms and puts them in a dictionary with their indexes. The if-statment prevents the currently selected form from being added
 with open("forms.txt", "r", encoding="utf-8") as file:
   for x in file:
     i, n = x.strip().split(": ", 1)
     if i != history["lastRoll"]:
       forms[i] = n
 
+# Picks a random index, then sets 'form' to the string associated with that index
 index = choice(list(forms.keys()))
 form = forms[index]
 
 
-# If profile pic changing is also enabled, this determines which image in which subfolder to pull from
+# If profile pic changing is also enabled, determines which image in which subfolder to use
 imagePath = None
 if settings["changeProfilePic"]:
   imageFolder = os.path.join("Images", settings["imageSet"])
@@ -75,16 +75,18 @@ if settings["changeProfilePic"]:
   if imageFile:
     imagePath = os.path.join(imageFolder, imageFile)
 
+
+# Creates a string with of the full new bio text, with the placeholder in bio.txt swapped out
 with open("bio.txt", "r", encoding="utf-8") as file:
   bio = file.read()
 
-newBio = bio.replace("{DAILY}", form)
+newBio = bio.replace("{PLACEHOLDER}", form)
 
 
 """
 This section is all commented out so it doesn't run until it's ready :3
 
-# Connects to Bluesky's API and logs in
+# Connects to Bluesky's API and logs in. Uses GitHub Secrets to store username and password
 client = Client()
 client.login(os.getenv("BSKY_USERNAME"), os.getenv("BSKY_APP_PASSWORD"))
 
@@ -117,7 +119,7 @@ client.com.atproto.repo.put_record(
 """
 
 
-# Writes result to log:
+# Writes result to log
 with open("log.txt", "a", encoding="utf-8") as file:
   file.write(f"\n\n[{timestamp}]\n")
 
