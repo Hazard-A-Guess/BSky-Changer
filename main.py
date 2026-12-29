@@ -49,34 +49,69 @@ if runType == "Automatic":
     sys.exit()
 
 
-# Grabs all forms and puts them in a dictionary with their indexes. The if-statment prevents the currently selected form from being added
-with open("forms.txt", "r", encoding="utf-8") as file:
-  for x in file:
-    i, n = x.strip().split(": ", 1)
-    if i != history["lastRoll"]:
-      forms[i] = n
+# Certain holidays have special one-off forms. Those are defined here
+# (The indexes here aren't used, they're just for the console log output)
+specialDates = {
+  (10, 31): {
+    "index": "HWN", # Halloween
+    "form": "Skeleton",
+    "image": "hwn_skeleton.png"
+  },
+  (4, 1): {
+    "index": "AFD", # April Fool's Day
+    "form": "Profile Pic Template",
+    "image": "afd_template.png"
+  },
+  (2, 17): {
+    "index": "BDY", # My birthday :3
+    "form": "Belgian Malinois",
+    "image": "bdy_birthdayMalinois.png"
+  },
+}
 
-# Picks a random index, then sets 'form' to the string associated with that index
-index = choice(list(forms.keys()))
-form = forms[index]
+# Checks whether today is a holiday
+holiday = specialDates.get((currentTime.month, currentTime.day))
+
+if holiday:
+  index = holiday["index"]
+  form = holiday["form"]
+else:
+  # Grabs all options and puts them in a dictionary with their indexes.
+  # Prevents the currently selected option from being added to prevent repeats
+  with open("forms.txt", "r", encoding="utf-8") as file:
+    for x in file:
+      i, n = x.strip().split(": ", 1)
+      if i != history["lastRoll"]:
+        forms[i] = n
+
+  # Picks a random index, then sets 'text' to the associated string
+  index = choice(list(forms.keys()))
+  form = options[index]
 
 
-# If profile pic changing is also enabled, determines which image in which subfolder to use
+# Determines which image to use, if profile picture changing is enabled
 imagePath = None
+
 if settings["changeProfilePic"]:
-  imageFolder = os.path.join("Images", settings["imageSet"])
+  if holiday:
+    imagePath = os.path.join("Images", "Holiday", holiday["image"])
 
-  imageFile = next(
-    (file for file in os.listdir(imageFolder)
-      if file.startswith(index + "_")),
-    None
-  )
+  else:
+    # Chooses whether to use Pride Month version of the profile pic or not
+    imageFolder = "Pride" if currentTime.month == 6 else "Standard"
+    imageFolder = os.path.join("Images", imageFolder)
 
-  if imageFile:
-    imagePath = os.path.join(imageFolder, imageFile)
+    imageFile = next(
+      (file for file in os.listdir(imageFolder)
+        if file.startswith(index + "_")),
+      None
+    )
+
+    if imageFile:
+      imagePath = os.path.join(imageFolder, imageFile)
 
 
-# Creates a string with of the full new bio text, with the placeholder in bio.txt swapped out
+# Creates a string with the full new bio text, with the placeholder in bio.txt swapped out
 with open("bio.txt", "r", encoding="utf-8") as file:
   bio = file.read()
 
