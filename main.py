@@ -67,7 +67,7 @@ specialDates = {
   (2, 17): {
     "index": "BDY", # My birthday :3
     "form": "a Growlithe",
-    "image": "bdy_birthdayMalinois.png"
+    "image": "bdy_birthdayGrowlithe.png"
   },
 }
 
