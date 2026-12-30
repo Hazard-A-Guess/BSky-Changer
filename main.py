@@ -54,17 +54,17 @@ if runType == "Automatic":
 specialDates = {
   (10, 31): {
     "index": "HWN", # Halloween
-    "form": "Skeleton",
+    "form": "a skeleton",
     "image": "hwn_skeleton.png"
   },
   (4, 1): {
     "index": "AFD", # April Fool's Day
-    "form": "Profile Pic Template",
+    "form": "a profile pic template",
     "image": "afd_template.png"
   },
   (2, 17): {
     "index": "BDY", # My birthday :3
-    "form": "Belgian Malinois",
+    "form": "a Belgian Malinois",
     "image": "bdy_birthdayMalinois.png"
   },
 }
