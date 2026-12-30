@@ -24,7 +24,7 @@ Available settings:
   - Active: Boolean true/false. If false, the program will quit immediately. Just an in-program way to turn everything off
   - Change Profile Pic: Boolean true/false. If false, only your bio will be changed, your profile pic will be left as-is.
   - Image Set: String value. Defines which subfolder within Images to pull from if Change Profile Pic is true. I plan on using this to switch between normal PFPs,
-    Halloween, and Pride Month versions
+    Halloween, and Pride Month versions (Deprecated)
 
 
 
@@ -37,14 +37,14 @@ Available settings:
 + bio.txt - Defines most of the bio, minus the part that's going to get swapped out after each roll. {PLACEHOLDER} indicates where the text that changes
             goes. (The curly braces are part of the placeholder! Include them!)
 
-+ forms.txt - Lists all the possible forms and their associated indexes, which means it also determines which indexes are possible (ex. 001 - Dog). Make sure the index itself is first.
++ forms.txt - Lists all the possible forms and their associated indexes, which means it also determines which indexes are possible (ex. 001 - Dog).
+              Make sure the index itself is first, and don't include Holiday images in the list.
 
 + Images/ - Contains subfolders which in turn have all the images. Make sure to preface each image with the appropriate index (ex. 001_dog.jpg), otherwise it won't grab the
-            right file. If you're using multiple subfolders, use the same index numbers in each. The text after the index is for human (or formerly-human) readers, you can
-            put whatever there to describe the image.
+            right file. Holiday images don't need an index since their file paths are hard-coded, I just have them for consistency. The text after the index is for human (or formerly-human)
+            readers, you can put whatever there to describe the image.
 
-+ log.txt - Produces outputs after each roll saying when the roll was performed, what the result was, and other relevant info
++ log.txt - Produces outputs after each roll saying when the roll was performed, what the result was, and other relevant info.
 
 + history.json - Stores when the last automatic roll was done and what the last roll (automatic or manual) resulted in, in a way that can be read by the program. Used to
                  prevent re-runs on the same day without explicit permission and also prevent the same form from being rolled twice in a row.
-
