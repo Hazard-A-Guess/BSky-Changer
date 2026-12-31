@@ -103,7 +103,7 @@ else:
 
   # Picks a random index, then sets 'text' to the associated string.
   index = choice(list(forms.keys()))
-  form = options[index]
+  form = forms[index]
 
 
 # Determines which image to use if profile picture changing is enabled.
